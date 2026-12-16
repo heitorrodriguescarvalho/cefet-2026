@@ -33,7 +33,7 @@ class _LoginScreenState extends State<LoginScreen> {
     }
 
     final success = await widget.loginViewModel.login(
-      emailOrRegistration: _emailController.text,
+      email: _emailController.text,
       password: _passwordController.text,
     );
 
@@ -150,7 +150,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 const Text(
-                                  'E-mail ou matrícula',
+                                  'E-mail',
                                   style: TextStyle(
                                     fontSize: 13,
                                     fontWeight: FontWeight.w600,
@@ -169,7 +169,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   ),
                                   validator: (value) {
                                     if (value == null || value.trim().isEmpty) {
-                                      return 'Digite seu e-mail ou matrícula para continuar.';
+                                      return 'Digite seu e-mail para continuar.';
                                     }
 
                                     if (!RegExp(

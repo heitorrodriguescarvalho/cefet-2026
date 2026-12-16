@@ -5,10 +5,7 @@ import 'package:resolve_ai/src/ui/view_models/login_view_model.dart';
 import 'package:resolve_ai/src/ui/widgets/role_option_card.dart';
 
 class ProfileScreen extends StatefulWidget {
-  const ProfileScreen({
-    super.key,
-    required this.loginViewModel,
-  });
+  const ProfileScreen({super.key, required this.loginViewModel});
 
   final LoginViewModel loginViewModel;
 
@@ -69,9 +66,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         _isEditing = false;
       });
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Perfil atualizado com sucesso.'),
-        ),
+        const SnackBar(content: Text('Perfil atualizado com sucesso.')),
       );
     }
   }
@@ -91,10 +86,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
         content: const Text(
           'Deseja encerrar sua sessão atual no Resolve aí?',
-          style: TextStyle(
-            fontSize: 14,
-            color: AppColors.textSteel,
-          ),
+          style: TextStyle(fontSize: 14, color: AppColors.textSteel),
         ),
         actions: [
           TextButton(
@@ -103,9 +95,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            style: TextButton.styleFrom(
-              foregroundColor: AppColors.danger,
-            ),
+            style: TextButton.styleFrom(foregroundColor: AppColors.danger),
             child: const Text('Sair'),
           ),
         ],
@@ -310,7 +300,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               ),
                               const SizedBox(height: 16),
                               const Text(
-                                'E-mail ou matrícula',
+                                'E-mail',
                                 style: TextStyle(
                                   fontSize: 13,
                                   fontWeight: FontWeight.w600,
@@ -326,7 +316,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 ),
                                 validator: (value) {
                                   if (value == null || value.trim().isEmpty) {
-                                    return 'Digite seu e-mail ou matrícula.';
+                                    return 'Digite seu e-mail.';
                                   }
                                   return null;
                                 },

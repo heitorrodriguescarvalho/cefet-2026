@@ -40,17 +40,14 @@ class LoginViewModel extends ChangeNotifier {
     }
   }
 
-  Future<bool> login({
-    required String emailOrRegistration,
-    required String password,
-  }) async {
+  Future<bool> login({required String email, required String password}) async {
     _isLoading = true;
     _error = null;
     notifyListeners();
 
     try {
       final account = await repository.findByCredentials(
-        emailOrRegistration: emailOrRegistration,
+        emailOrRegistration: email,
         password: password,
       );
       if (account == null) {
@@ -84,7 +81,7 @@ class LoginViewModel extends ChangeNotifier {
         emailOrRegistration,
       );
       if (exists) {
-        _error = 'Já existe uma conta cadastrada com este e-mail ou matrícula.';
+        _error = 'Já existe uma conta cadastrada com este e-mail.';
         return false;
       }
 
@@ -128,7 +125,7 @@ class LoginViewModel extends ChangeNotifier {
         excludingAccountId: current.id,
       );
       if (exists) {
-        _error = 'Este e-mail ou matrícula já está em uso por outra conta.';
+        _error = 'Este e-mail já está em uso por outra conta.';
         return false;
       }
 

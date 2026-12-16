@@ -6,10 +6,7 @@ import 'package:resolve_ai/src/ui/view_models/login_view_model.dart';
 import 'package:resolve_ai/src/ui/widgets/role_option_card.dart';
 
 class CreateProfileScreen extends StatefulWidget {
-  const CreateProfileScreen({
-    super.key,
-    required this.loginViewModel,
-  });
+  const CreateProfileScreen({super.key, required this.loginViewModel});
 
   final LoginViewModel loginViewModel;
 
@@ -57,9 +54,7 @@ class _CreateProfileScreenState extends State<CreateProfileScreen> {
     if (!mounted) return;
     if (success) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Perfil criado. Abrindo chamados...'),
-        ),
+        const SnackBar(content: Text('Perfil criado. Abrindo chamados...')),
       );
       Navigator.pop(context);
     }
@@ -69,9 +64,7 @@ class _CreateProfileScreenState extends State<CreateProfileScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.surfacePaper,
-      appBar: AppBar(
-        title: const Text('Criar perfil'),
-      ),
+      appBar: AppBar(title: const Text('Criar perfil')),
       body: ListenableBuilder(
         listenable: widget.loginViewModel,
         builder: (context, _) {
@@ -134,7 +127,7 @@ class _CreateProfileScreenState extends State<CreateProfileScreen> {
                         ),
                         const SizedBox(height: 20),
                         const Text(
-                          'E-mail ou matrícula',
+                          'E-mail',
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
@@ -152,7 +145,7 @@ class _CreateProfileScreenState extends State<CreateProfileScreen> {
                           ),
                           validator: (value) {
                             if (value == null || value.trim().isEmpty) {
-                              return 'Digite seu e-mail ou matrícula para continuar.';
+                              return 'Digite seu e-mail para continuar.';
                             }
                             return null;
                           },
@@ -266,9 +259,7 @@ class _CreateProfileScreenState extends State<CreateProfileScreen> {
                 width: double.infinity,
                 decoration: const BoxDecoration(
                   color: AppColors.surfacePaper,
-                  border: Border(
-                    top: BorderSide(color: AppColors.borderLight),
-                  ),
+                  border: Border(top: BorderSide(color: AppColors.borderLight)),
                 ),
                 padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
                 child: SafeArea(
